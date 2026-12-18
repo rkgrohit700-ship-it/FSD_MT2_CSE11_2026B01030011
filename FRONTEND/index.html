@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Room Booking Management — Module 1: Rooms</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div>
+          <h1>Hotel Room Management</h1>
+          <p class="subtitle">Module 1 — Room Inventory &amp; REST API Dashboard</p>
+        </div>
+        <span id="api-status" class="status-pill checking">Checking API...</span>
+      </div>
+    </header>
+
+    <main class="container grid-layout">
+      <!-- Left: Create / Edit Room Form -->
+      <section class="card form-card">
+        <div class="card-header">
+          <h2 id="form-title">Add New Room</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="room-form">
+          <input type="hidden" id="room-id" />
+
+          <div class="form-group">
+            <label for="roomNumber">Room Number *</label>
+            <input
+              type="text"
+              id="roomNumber"
+              placeholder="e.g. 101 or A-204"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="roomType">Room Type *</label>
+              <select id="roomType" required>
+                <option value="single">Single</option>
+                <option value="double">Double</option>
+                <option value="deluxe">Deluxe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="status">Status *</label>
+              <select id="status" required>
+                <option value="available">Available</option>
+                <option value="maintenance">Maintenance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pricePerNight">Price / Night (₹) *</label>
+              <input
+                type="number"
+                id="pricePerNight"
+                min="0"
+                step="0.01"
+                placeholder="e.g. 3500"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="capacity">Capacity (Guests) *</label>
+              <input
+                type="number"
+                id="capacity"
+                min="1"
+                step="1"
+                placeholder="e.g. 2"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="amenities">Amenities (comma-separated)</label>
+            <input
+              type="text"
+              id="amenities"
+              placeholder="e.g. WiFi, AC, Smart TV, Balcony"
+            />
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+            Create Room
+          </button>
+        </form>
+
+        <div id="toast" class="toast hidden" role="alert"></div>
+      </section>
+
+      <!-- Right: Room List & Filters -->
+      <section class="card list-card">
+        <div class="card-header">
+          <h2>Rooms (<span id="room-count">0</span>)</h2>
+          <button type="button" id="refresh-btn" class="btn btn-secondary">
+            Refresh
+          </button>
+        </div>
+
+        <div class="filters">
+          <input
+            type="text"
+            id="filter-search"
+            placeholder="Search room # or amenity..."
+          />
+          <select id="filter-type">
+            <option value="">All Types</option>
+            <option value="single">Single</option>
+            <option value="double">Double</option>
+            <option value="deluxe">Deluxe</option>
+          </select>
+          <select id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="available">Available</option>
+            <option value="maintenance">Maintenance</option>
+          </select>
+        </div>
+
+        <div id="rooms-container" class="rooms-list">
+          <p class="empty-state">Loading rooms...</p>
+        </div>
+
+        <div id="room-detail-panel" class="detail-panel hidden">
+          <div class="card-header">
+            <h3 id="detail-title">Room Details</h3>
+            <button type="button" id="close-detail-btn" class="btn btn-ghost">Close</button>
+          </div>
+          <pre id="detail-json" class="detail-json"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
