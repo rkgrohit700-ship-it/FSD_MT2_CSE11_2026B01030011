@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
 const Room = require('../models/Room');
+const handleControllerError = require('../utils/handleControllerError');
+
+const DUPLICATE_ROOM_MSG = 'Room number already exists';
 
 /**
  * Normalize incoming room payload so camelCase, snake_case, and comma-separated
@@ -40,39 +43,8 @@ const extractRoomData = (body = {}) => {
   return payload;
 };
 
-/**
- * Map Mongoose validation / duplicate key errors to clean HTTP responses.
- */
-const handleControllerError = (res, error) => {
-  if (error.code === 11000) {
-    return res.status(409).json({
-      success: false,
-      message: 'Room number already exists',
-    });
-  }
-
-  if (error.name === 'ValidationError') {
-    const errors = Object.values(error.errors).map((err) => err.message);
-    return res.status(400).json({
-      success: false,
-      message: errors[0] || 'Validation error',
-      errors,
-    });
-  }
-
-  if (error.name === 'CastError') {
-    return res.status(400).json({
-      success: false,
-      message: `Invalid value for ${error.path}`,
-    });
-  }
-
-  console.error(error);
-  return res.status(500).json({
-    success: false,
-    message: 'Internal server error',
-  });
-};
+const handleRoomError = (res, error) =>
+  handleControllerError(res, error, DUPLICATE_ROOM_MSG);
 
 // POST /api/rooms
 const createRoom = async (req, res) => {
@@ -85,7 +57,7 @@ const createRoom = async (req, res) => {
       data: room,
     });
   } catch (error) {
-    return handleControllerError(res, error);
+    return handleRoomError(res, error);
   }
 };
 
@@ -121,7 +93,7 @@ const getAllRooms = async (req, res) => {
       data: rooms,
     });
   } catch (error) {
-    return handleControllerError(res, error);
+    return handleRoomError(res, error);
   }
 };
 
@@ -149,7 +121,7 @@ const getRoomById = async (req, res) => {
       data: room,
     });
   } catch (error) {
-    return handleControllerError(res, error);
+    return handleRoomError(res, error);
   }
 };
 
@@ -190,7 +162,7 @@ const updateRoom = async (req, res) => {
       data: room,
     });
   } catch (error) {
-    return handleControllerError(res, error);
+    return handleRoomError(res, error);
   }
 };
 
@@ -219,7 +191,7 @@ const deleteRoom = async (req, res) => {
       data: room,
     });
   } catch (error) {
-    return handleControllerError(res, error);
+    return handleRoomError(res, error);
   }
 };
 

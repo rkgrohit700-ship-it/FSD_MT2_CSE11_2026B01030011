@@ -3,22 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hotel Room Booking Management — Module 1: Rooms</title>
+    <title>Hotel Room Booking Management</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
         <div>
-          <h1>Hotel Room Management</h1>
-          <p class="subtitle">Module 1 — Room Inventory &amp; REST API Dashboard</p>
+          <h1>Hotel Room Booking Management</h1>
+          <p class="subtitle">REST API Dashboard — Rooms, Customers &amp; Bookings</p>
         </div>
-        <span id="api-status" class="status-pill checking">Checking API...</span>
+        <div class="topbar-right">
+          <nav class="tabs" aria-label="Modules">
+            <button type="button" class="tab-btn active" data-tab="rooms">
+              Module 1: Rooms
+            </button>
+            <button type="button" class="tab-btn" data-tab="customers">
+              Module 2: Customers
+            </button>
+            <button type="button" class="tab-btn" data-tab="bookings">
+              Module 3: Bookings
+            </button>
+          </nav>
+          <span id="api-status" class="status-pill checking">Checking API...</span>
+        </div>
       </div>
     </header>
 
-    <main class="container grid-layout">
-      <!-- Left: Create / Edit Room Form -->
+    <!-- MODULE 1: ROOMS -->
+    <main id="tab-rooms" class="container grid-layout">
       <section class="card form-card">
         <div class="card-header">
           <h2 id="form-title">Add New Room</h2>
@@ -32,12 +45,7 @@
 
           <div class="form-group">
             <label for="roomNumber">Room Number *</label>
-            <input
-              type="text"
-              id="roomNumber"
-              placeholder="e.g. 101 or A-204"
-              required
-            />
+            <input type="text" id="roomNumber" placeholder="e.g. 101 or A-204" required />
           </div>
 
           <div class="form-row">
@@ -62,36 +70,18 @@
           <div class="form-row">
             <div class="form-group">
               <label for="pricePerNight">Price / Night (₹) *</label>
-              <input
-                type="number"
-                id="pricePerNight"
-                min="0"
-                step="0.01"
-                placeholder="e.g. 3500"
-                required
-              />
+              <input type="number" id="pricePerNight" min="0" step="0.01" placeholder="e.g. 3500" required />
             </div>
 
             <div class="form-group">
               <label for="capacity">Capacity (Guests) *</label>
-              <input
-                type="number"
-                id="capacity"
-                min="1"
-                step="1"
-                placeholder="e.g. 2"
-                required
-              />
+              <input type="number" id="capacity" min="1" step="1" placeholder="e.g. 2" required />
             </div>
           </div>
 
           <div class="form-group">
             <label for="amenities">Amenities (comma-separated)</label>
-            <input
-              type="text"
-              id="amenities"
-              placeholder="e.g. WiFi, AC, Smart TV, Balcony"
-            />
+            <input type="text" id="amenities" placeholder="e.g. WiFi, AC, Smart TV, Balcony" />
           </div>
 
           <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
@@ -102,7 +92,6 @@
         <div id="toast" class="toast hidden" role="alert"></div>
       </section>
 
-      <!-- Right: Room List & Filters -->
       <section class="card list-card">
         <div class="card-header">
           <h2>Rooms (<span id="room-count">0</span>)</h2>
@@ -112,11 +101,7 @@
         </div>
 
         <div class="filters">
-          <input
-            type="text"
-            id="filter-search"
-            placeholder="Search room # or amenity..."
-          />
+          <input type="text" id="filter-search" placeholder="Search room # or amenity..." />
           <select id="filter-type">
             <option value="">All Types</option>
             <option value="single">Single</option>
@@ -140,6 +125,177 @@
             <button type="button" id="close-detail-btn" class="btn btn-ghost">Close</button>
           </div>
           <pre id="detail-json" class="detail-json"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODULE 2: CUSTOMERS -->
+    <main id="tab-customers" class="container grid-layout hidden">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2 id="cust-form-title">Register Customer</h2>
+          <button type="button" id="cust-cancel-edit-btn" class="btn btn-ghost hidden">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="customer-form">
+          <input type="hidden" id="customer-id" />
+
+          <div class="form-group">
+            <label for="customerName">Customer Full Name *</label>
+            <input type="text" id="customerName" placeholder="e.g. Rohit Kumar" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="e.g. rohit@example.com" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone / Contact No. *</label>
+              <input type="text" id="phone" placeholder="e.g. 9876543210" required />
+            </div>
+
+            <div class="form-group">
+              <label for="idProofType">ID Proof Type *</label>
+              <select id="idProofType" required>
+                <option value="aadhar">Aadhar</option>
+                <option value="passport">Passport</option>
+                <option value="driving licence">Driving Licence</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address *</label>
+            <input type="text" id="address" placeholder="e.g. Sector 62, Noida" required />
+          </div>
+
+          <button type="submit" id="cust-submit-btn" class="btn btn-primary btn-full">
+            Register Customer
+          </button>
+        </form>
+
+        <div id="cust-toast" class="toast hidden" role="alert"></div>
+      </section>
+
+      <section class="card list-card">
+        <div class="card-header">
+          <h2>Customers (<span id="customer-count">0</span>)</h2>
+          <button type="button" id="cust-refresh-btn" class="btn btn-secondary">
+            Refresh
+          </button>
+        </div>
+
+        <div class="filters filters-two">
+          <input type="text" id="cust-filter-search" placeholder="Search name, email, phone, address..." />
+          <select id="cust-filter-idproof">
+            <option value="">All ID Proofs</option>
+            <option value="aadhar">Aadhar</option>
+            <option value="passport">Passport</option>
+            <option value="driving licence">Driving Licence</option>
+          </select>
+        </div>
+
+        <div id="customers-container" class="rooms-list">
+          <p class="empty-state">Loading customers...</p>
+        </div>
+
+        <div id="customer-detail-panel" class="detail-panel hidden">
+          <div class="card-header">
+            <h3 id="cust-detail-title">Customer Details</h3>
+            <button type="button" id="cust-close-detail-btn" class="btn btn-ghost">Close</button>
+          </div>
+          <pre id="cust-detail-json" class="detail-json"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODULE 3: BOOKINGS -->
+    <main id="tab-bookings" class="container grid-layout hidden">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2>Create Room Booking</h2>
+        </div>
+
+        <form id="booking-form">
+          <div class="form-group">
+            <label for="booking-customerId">Customer *</label>
+            <select id="booking-customerId" required>
+              <option value="">Select a customer...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="booking-roomId">Room *</label>
+            <select id="booking-roomId" required>
+              <option value="">Select a room...</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkInDate">Check-in Date *</label>
+              <input type="date" id="checkInDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="checkOutDate">Check-out Date *</label>
+              <input type="date" id="checkOutDate" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="numberOfGuests">Number of Guests *</label>
+              <input type="number" id="numberOfGuests" min="1" step="1" placeholder="e.g. 2" required />
+            </div>
+
+            <div class="form-group">
+              <label for="totalAmount">Total Amount (₹) *</label>
+              <input type="number" id="totalAmount" min="0" step="0.01" placeholder="Auto-calculated" required />
+            </div>
+          </div>
+
+          <button type="submit" id="booking-submit-btn" class="btn btn-primary btn-full">
+            Create Booking
+          </button>
+        </form>
+
+        <div id="booking-toast" class="toast hidden" role="alert"></div>
+      </section>
+
+      <section class="card list-card">
+        <div class="card-header">
+          <h2>Bookings (<span id="booking-count">0</span>)</h2>
+          <button type="button" id="booking-refresh-btn" class="btn btn-secondary">
+            Refresh
+          </button>
+        </div>
+
+        <div class="filters filters-two">
+          <select id="booking-filter-customer">
+            <option value="">All Customers</option>
+          </select>
+          <select id="booking-filter-status">
+            <option value="">All Statuses</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div id="bookings-container" class="rooms-list">
+          <p class="empty-state">Loading bookings...</p>
+        </div>
+
+        <div id="booking-detail-panel" class="detail-panel hidden">
+          <div class="card-header">
+            <h3 id="booking-detail-title">Booking Details</h3>
+            <button type="button" id="booking-close-detail-btn" class="btn btn-ghost">Close</button>
+          </div>
+          <pre id="booking-detail-json" class="detail-json"></pre>
         </div>
       </section>
     </main>

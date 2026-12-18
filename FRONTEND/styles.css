@@ -56,6 +56,35 @@ h1 {
   font-size: 0.9rem;
 }
 
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
 .status-pill {
   font-size: 0.82rem;
   font-weight: 600;
@@ -199,6 +228,10 @@ select:focus {
   margin-bottom: 16px;
 }
 
+.filters-two {
+  grid-template-columns: 2fr 1fr;
+}
+
 @media (max-width: 600px) {
   .filters {
     grid-template-columns: 1fr;
@@ -246,7 +279,8 @@ select:focus {
   color: #1d4ed8;
 }
 
-.badge-available {
+.badge-available,
+.badge-confirmed {
   background: #dcfce7;
   color: #166534;
 }
@@ -254,6 +288,11 @@ select:focus {
 .badge-maintenance {
   background: #fef3c7;
   color: #92400e;
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .room-meta {
